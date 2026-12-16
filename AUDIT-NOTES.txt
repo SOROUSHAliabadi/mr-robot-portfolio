@@ -1,0 +1,13 @@
+MR ROBOT PORTFOLIO - AUDITED BUILD
+
+Key fixes:
+- Added real static HTML fallback content to about.html, skills.html, projects.html and contact.html.
+- Hardened JS enhancement so pages remain readable if JavaScript fails.
+- Guarded project filters and animation code against missing prerequisites.
+- Added independent 8-second fallback dismissal for the home intro overlay.
+- Hardened full-screen boot overlay sizing on mobile browsers.
+
+Important remaining content item:
+- The original ZIP referenced assets/images/elliot-rami-malek.jpg, but the file was not included. The homepage retains its existing graceful missing-image behavior; add the image file at that exact path if you have permission to use it.
+
+All local href/src references were checked against this folder structure. External Google Fonts require internet but have CSS fallback fonts.
