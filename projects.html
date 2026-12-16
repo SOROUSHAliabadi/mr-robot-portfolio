@@ -124,23 +124,240 @@ h2{font:400 2.1rem "Lalezar",sans-serif;color:var(--red);margin:2.6rem 0 .6rem}
 @media(max-width:560px){.sk{grid-template-columns:6.5rem 1fr 3.6rem}.dos{grid-template-columns:6rem 1fr}.tbody{height:58vh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./css/style.css">
+<style>
+/* ===================== CSS ===================== */
+:root{--ink:#09090a;--ink2:#111113;--ink3:#18181b;--paper:#efece3;--grey:#8f8e88;--red:#ec2231;--ok:#4dff88;--line:#2a2a2e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--paper);font:300 1.02rem/1.95 "IBM Plex Sans Arabic",Tahoma,sans-serif;background:radial-gradient(ellipse 90% 50% at 50% -5%,#2a0a0f,transparent 70%),var(--ink);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.1;z-index:0;pointer-events:none}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--mx,50%) var(--my,15%),rgba(236,34,49,.11),transparent 60%)}
+a{color:var(--paper)}a:hover{color:var(--red)}
+:focus-visible{outline:2px dashed var(--red);outline-offset:3px}
+::selection{background:var(--red);color:#000}
+[hidden]{display:none!important}
+.lat{font-family:"Special Elite","Courier New",monospace;direction:ltr;unicode-bidi:isolate}
+.mono{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate}
+.red{color:var(--red)}.hint{color:var(--grey);font-size:.88rem}
+/* header */
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1.2rem;background:#09090bdd;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:1.7rem "Rubik Glitch",monospace;color:var(--red);text-decoration:none;direction:ltr;line-height:1.3}
+nav{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none}
+nav a{padding:.25rem .85rem;text-decoration:none;white-space:nowrap;color:var(--grey);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--paper)}
+nav a[aria-current]{color:var(--paper);border-color:var(--red)}
+footer{position:relative;z-index:10;text-align:center;padding:1rem;color:var(--grey);border-top:1px solid var(--line);font-size:.8rem}
+/* pages */
+main{position:relative;z-index:10;flex:1}
+.pg{max-width:940px;margin:0 auto;padding:2.2rem 1.2rem 3.5rem}
+.pg.enter{animation:enter .5s steps(7)}
+@keyframes enter{0%{clip-path:inset(0 0 92% 0);transform:translateX(10px)}25%{clip-path:inset(45% 0 25% 0);transform:translateX(-8px)}55%{clip-path:inset(10% 0 55% 0);transform:translateX(4px)}100%{clip-path:inset(0);transform:none}}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:.05rem .9rem;transform:rotate(-4deg);letter-spacing:.2em;font-size:1rem;opacity:.9;margin-bottom:.8rem}
+h1{margin:0;font:400 clamp(3.4rem,13vw,7rem)/1.05 "Lalezar",sans-serif}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}
+.glitch::before{color:var(--red);left:3px;animation:gl 3.2s infinite steps(1)}
+.glitch::after{color:#19e3ff;left:-3px;animation:gl 2.6s infinite steps(1) reverse}
+@keyframes gl{0%,86%{clip-path:inset(0 0 100% 0)}88%{clip-path:inset(12% 0 58% 0)}91%{clip-path:inset(58% 0 18% 0)}95%{clip-path:inset(30% 0 40% 0)}100%{clip-path:inset(0 0 100% 0)}}
+.sub{color:var(--grey);margin:.4rem 0 2rem;max-width:56ch}
+h2{font:400 2.1rem "Lalezar",sans-serif;color:var(--red);margin:2.6rem 0 .6rem}
+/* hero */
+.hello{font-size:clamp(1.1rem,3vw,1.5rem);color:var(--grey);margin:0 0 .2rem}
+.role{font:400 clamp(1.3rem,4vw,1.9rem)/1.5 "Lalezar",sans-serif;color:var(--red);margin:.2rem 0 .4rem}
+.lead{max-width:56ch;color:#cfccc2}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 2.4rem}
+.btn{font:400 1.25rem "Lalezar",sans-serif;background:none;color:var(--red);border:2px solid var(--red);padding:.1rem 1.4rem;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,color .2s}
+.btn:hover{background:var(--red);color:#000}
+.btn.solid{background:var(--red);color:#000}.btn.solid:hover{background:transparent;color:var(--red)}
+.btn.big{font-size:2rem;padding:.2rem 2.2rem;margin-top:1.8rem;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 24px var(--red)}}
+.hero{display:grid;grid-template-columns:1fr 210px;gap:2rem;align-items:center}
+.hood{width:100%;max-width:210px;justify-self:center;filter:drop-shadow(0 0 24px rgba(236,34,49,.35))}
+.scan{animation:scan 3.4s linear infinite}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(230px)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hood{display:none}}
+/* terminal */
+.frame{border:1px solid var(--line);background:linear-gradient(#0c0c0e,#060607);box-shadow:0 0 0 1px #000,0 24px 60px -24px rgba(236,34,49,.4)}
+.tb{display:flex;align-items:center;gap:.7rem;padding:.4rem .9rem;border-bottom:1px solid var(--line);background:var(--ink3);font:.78rem "JetBrains Mono",monospace;color:var(--grey);direction:ltr}
+.dots i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--line);margin-right:.3rem}.dots i:first-child{background:var(--red)}
+.tb .rec{margin-left:auto;color:var(--red);animation:bl 1.2s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.tbody{padding:1rem 1.2rem;height:min(62vh,520px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.line{animation:in .25s both}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.cmdline{direction:ltr;text-align:left;font:.86rem "JetBrains Mono",monospace;color:var(--grey);margin-top:.5rem}
+.cmdline b{color:var(--ok);font-weight:400}
+.out{margin:.3rem 0 1rem;padding-inline-start:.9rem;border-inline-start:2px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.chips button{font:.78rem "JetBrains Mono",monospace;background:none;color:var(--paper);border:1px solid var(--line);padding:.15rem .8rem;cursor:pointer}
+.chips button:hover{border-color:var(--red);color:var(--red)}
+.inp{display:flex;align-items:center;gap:.5rem;direction:ltr;font:.9rem "JetBrains Mono",monospace;padding-bottom:.4rem}
+.inp b{color:var(--ok);font-weight:400;white-space:nowrap}
+.inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--paper);font:inherit;caret-color:var(--red)}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--red);animation:bl 1s steps(1) infinite}
+/* boot */
+#boot{position:fixed;inset:0;z-index:90;background:#000;display:flex;flex-direction:column;justify-content:center;padding:2rem;font:clamp(1.3rem,4vw,2.2rem) "VT323",monospace;color:var(--ok);direction:ltr;text-align:left}
+#boot .hi{font:clamp(2.6rem,10vw,5.5rem) "Special Elite",monospace;color:var(--paper);margin-top:.6rem}
+#boot button{position:absolute;bottom:1.5rem;right:1.5rem;font:.9rem "IBM Plex Sans Arabic",sans-serif;background:none;border:1px solid var(--grey);color:var(--grey);padding:.2rem .9rem;cursor:pointer}
+/* content blocks */
+.dos{display:grid;grid-template-columns:8rem 1fr;margin:0 0 1.2rem;border:1px solid var(--line);background:var(--ink2)}
+.dos dt,.dos dd{margin:0;padding:.4rem .9rem;border-bottom:1px solid var(--line)}
+.dos dt{color:var(--grey)}.dos dt:nth-last-child(2),.dos dd:last-child{border-bottom:0}
+.tl{border-inline-start:2px solid var(--red);padding-inline-start:1.4rem;margin:.6rem .4rem}
+.tl>div{position:relative;margin-bottom:1.4rem}
+.tl>div::before{content:"";position:absolute;inset-inline-start:calc(-1.4rem - 6px);top:.75rem;width:10px;height:10px;background:var(--red);box-shadow:0 0 10px var(--red)}
+.grp{margin-bottom:1.6rem}.grp h3{font:400 1.6rem "Lalezar",sans-serif;margin:0 0 .3rem}
+.sk{display:grid;grid-template-columns:9rem 1fr 4.5rem;gap:.8rem;align-items:center;font-size:.9rem;padding:.15rem 0}
+.seg{display:flex;gap:4px;direction:ltr}
+.seg i{flex:1;height:.7rem;background:var(--line)}
+.seg i.on{background:var(--red);box-shadow:0 0 8px rgba(236,34,49,.6);animation:fill .5s both}
+.seg i.on:nth-child(2){animation-delay:.1s}.seg i.on:nth-child(3){animation-delay:.2s}.seg i.on:nth-child(4){animation-delay:.3s}.seg i.on:nth-child(5){animation-delay:.4s}
+@keyframes fill{from{opacity:0;transform:scaleY(.2)}}
+.sk em{font-style:normal;color:var(--grey);font-size:.82rem}
+.tags span{display:inline-block;border:1px solid var(--line);padding:.05rem .9rem;margin:.25rem;transition:.2s}
+.tags span:hover{border-color:var(--red);color:var(--red)}
+.case{position:relative;border:1px solid var(--line);background:linear-gradient(var(--ink2),#0d0d0f);padding:1.2rem 1.4rem;margin:1.6rem 0;transition:border-color .2s,transform .2s}
+.case::before,.case::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--red);transition:.2s}
+.case::before{top:-2px;inset-inline-start:-2px;border-inline-end:0;border-bottom:0}
+.case::after{bottom:-2px;inset-inline-end:-2px;border-inline-start:0;border-top:0}
+.case:hover{border-color:#5a1a20;transform:translateY(-2px)}.case:hover::before,.case:hover::after{width:26px;height:26px}
+.case .id{position:absolute;top:-.85rem;inset-inline-end:1.2rem;background:var(--ink);padding:0 .5rem;color:var(--red);font-size:.82rem}
+.case h3{font:400 1.8rem/1.4 "Lalezar",sans-serif;margin:0}
+.case p{margin:.2rem 0}
+.badge{display:inline-block;font-size:.78rem;border:1px solid var(--red);color:var(--red);padding:0 .6rem;margin-inline-start:.6rem;vertical-align:middle}
+.redact{padding:0 .4rem}
+.redact:not(:hover):not(:focus):not([aria-pressed=true]){color:transparent;background:#000;outline:1px solid var(--line);cursor:help}
+.row{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px dashed var(--line)}
+.row span:first-child{color:var(--grey)}
+#hire{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem}
+#hire .granted{font:400 clamp(2.8rem,12vw,7rem)/1 "Lalezar",sans-serif;color:var(--red);direction:ltr;animation:flash .4s 3}
+@keyframes flash{50%{opacity:.2}}
+#hire .btn{margin:.3rem}
+@media(max-width:560px){.sk{grid-template-columns:6.5rem 1fr 3.6rem}.dos{grid-template-columns:6rem 1fr}.tbody{height:58vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@view-transition{navigation:auto}
+.redact{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.id-card{width:150px;margin:0 auto;border:1px solid var(--red);box-shadow:0 0 18px #ec223155;text-align:center;font-size:.7rem}
+.id-card div{position:relative;aspect-ratio:4/5;display:grid;place-items:center;background:var(--ink3);color:var(--grey)}
+.id-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.8)}
+.side{display:grid;gap:1rem}.status{display:grid;grid-template-columns:1fr auto;gap:0 1rem;direction:ltr;font:.72rem "JetBrains Mono",monospace;margin:0}.status b{color:var(--ok);font-weight:400}.status b::before{content:"● "}
+.sys{direction:ltr;font:.8rem "JetBrains Mono",monospace;color:var(--ok);min-height:1.5em}
+.modes,.filters{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.6rem}
+.modes button,.filters button,.case>button{background:none;color:var(--paper);border:1px solid var(--line);padding:.2rem .8rem;cursor:pointer;font:inherit}
+[aria-pressed=true]:not(.redact){border-color:var(--red)!important;color:var(--red)!important}
+dialog{background:var(--ink2);color:var(--paper);border:1px solid var(--red);width:min(92vw,520px);padding:1.4rem}dialog::backdrop{background:#000c}
+dialog input{width:100%;padding:.5rem;background:#000;color:var(--ok);border:1px solid var(--line);margin:.5rem 0;direction:ltr}
+.scanning .case{animation:verify .7s both;animation-delay:calc(var(--i)*.25s)}@keyframes verify{50%{border-color:var(--ok);box-shadow:0 0 18px #4dff8855}}
+[data-theme=hacker] .glow{background:radial-gradient(700px circle at var(--mx,50%) var(--my,15%),#ec223140,transparent 60%)}
+[data-theme=stealth] .glow,[data-theme=stealth] #rain,[data-theme=stealth] body::after{display:none}[data-theme=stealth] *{animation:none!important}
+@media(max-width:560px){header{flex-direction:column;gap:0}nav{max-width:100%;font-size:.85rem}nav a{padding:.2rem .5rem}}
+@media(prefers-reduced-motion:reduce){.glitch::before,.glitch::after{display:none}}[data-theme=stealth] .glitch::before,[data-theme=stealth] .glitch::after{display:none}
+</style>
 </head>
 <body data-page="projects">
 <div class="glow" aria-hidden="true"></div>
 <header><a class="logo" href="index.html">fsociety</a><nav aria-label="منوی اصلی"><a href="index.html">خانه</a><a href="about.html">درباره من</a><a href="skills.html">مهارت‌ها</a><a href="projects.html" aria-current="page">پرونده‌ها</a><a href="contact.html">تماس</a></nav></header>
-<main><section class="pg">
-<div class="stamp lat">CASE FILES</div><br>
-<h1 class="glitch" data-text="پرونده‌ها">پرونده‌ها</h1>
-<p class="sub">عملیات‌هایی که انجام دادم</p>
-<p class="hint">هشدار: اسپویلر فصل ۱. روی نوار سیاه نگه دار یا لمسش کن تا سانسور برداشته بشه.</p>
-<article class="case" data-i="0" style="--i:0"><span class="id lat">FILE_001</span><h3>Ron’s Coffee<span class="badge">فصل ۱</span></h3><p>با نفوذ به شبکه‌ی کافه‌ی Ron’s Coffee فهمیدم صاحبش پشت فعالیت مجرمانه‌ای هست و ماجرا رو به پلیس رسوندم.</p><p>حوزه و ابزار: <button type="button" class="redact" aria-pressed="false">رمزشکنی، تحلیل شبکه</button></p><button type="button" data-open>جزئیات پرونده</button></article>
-<article class="case" data-i="1" style="--i:1"><span class="id lat">FILE_002</span><h3>حمله‌ی DDoS به Allsafe<span class="badge">فصل ۱</span></h3><p>حمله‌ی DDoS به Allsafe رو مهار کردم و فهمیدم فقط پوششی برای هک بزرگ‌تریه.</p><p>حوزه و ابزار: <button type="button" class="redact" aria-pressed="false">مدیریت حادثه، تحلیل لاگ</button></p><button type="button" data-open>جزئیات پرونده</button></article>
-<article class="case" data-i="2" style="--i:2"><span class="id lat">FILE_003</span><h3>Steel Mountain<span class="badge">فصل ۱</span></h3><p>نفوذ به مرکز داده‌ی Steel Mountain که نسخه‌های پشتیبان E Corp رو نگه می‌داشت؛ با پیامک جعلی و مهندسی اجتماعی.</p><p>حوزه و ابزار: <button type="button" class="redact" aria-pressed="false">Kali Linux، Social-Engineer Toolkit</button></p><button type="button" data-open>جزئیات پرونده</button></article>
-<article class="case" data-i="3" style="--i:3"><span class="id lat">FILE_004</span><h3>هک ۵/۹<span class="badge">فصل ۱</span></h3><p>رمزگذاری داده‌های مالی E Corp؛ بزرگ‌ترین عملیات fsociety.</p><p>حوزه و ابزار: <button type="button" class="redact" aria-pressed="false">رمزگذاری، حمله‌ی هماهنگ</button></p><button type="button" data-open>جزئیات پرونده</button></article>
-<noscript><p class="hint">محتوا قابل مشاهده است؛ برای بعضی تعاملات، JavaScript را فعال کنید.</p></noscript></section></main>
+<main><section class="pg"><noscript>برای دیدن محتوا جاوااسکریپت را فعال کنید.</noscript></section></main>
 <footer><div class="modes"><button type="button" data-m="normal">NORMAL</button><button type="button" data-m="hacker">HACKER</button><button type="button" data-m="stealth">STEALTH</button></div><span class="lat">uptime <span id="up">00:00</span></span><br><span class="hint">سایت طرفداری؛ ارتباطی با سازندگان سریال Mr. Robot ندارد.</span></footer>
-<script src="./js/app.js"></script>
-<script src="./js/projects.js"></script>
-<script src="./js/animations.js"></script>
+<script>const SITE={
+  name:"الیوت آلدرسون",
+  handle:"elliot",
+  role:"مهندس امنیت سایبری، هکر شبانه",
+  lead:"روزها از شبکه‌ی شرکت‌های بزرگ محافظت می‌کنم و شب‌ها دنبال کسانی می‌گردم که از آدم‌ها سوءاستفاده می‌کنن. با آدم‌ها راحت نیستم، با سیستم‌ها چرا.",
+  about:"مهندس امنیت سایبری‌ام. توی Allsafe (آل‌سیف) از مشتری‌های بزرگی مثل E Corp (ایول کورپ) محافظت می‌کنم و شب‌ها بی‌سروصدا هکر آزاد می‌شم. با لینوکس و پایتون بیشتر از آدم‌ها کنار میام.",
+  file:[["نام","الیوت آلدرسون"],["بازیگر","رامی مالک"],["شغل","مهندس امنیت سایبری، Allsafe Cybersecurity"],["شماره‌ی کارمندی","ER28-0652"],["محل زندگی","نیویورک"],["شخصیت دوم","Mr. Robot"],["نقطه‌ضعف","اضطراب اجتماعی"]],
+  path:[
+    {t:"مهندس امنیت سایبری",p:"Allsafe Cybersecurity",d:"محافظت از شبکه‌ی مشتری‌های بزرگ، از جمله E Corp (ایول کورپ)."},
+    {t:"عضو fsociety",p:"",d:"گروه هکتیویست زیرزمینی که با Mr. Robot شکل گرفت؛ همراه با خواهرم دارلین."},
+    {t:"هکر کلاه‌سفید",p:"شرکت امنیت سایبری، پیش از Allsafe",d:"دنبال حفره‌های سیستم می‌گشتم تا نفوذناپذیر بشه."}
+  ],
+  skills:[
+    {g:"فنی",items:[["Linux",5],["Python",5],["Bash",5],["Pentesting",5],["مهندسی اجتماعی",5]]},
+    {g:"غیرفنی",items:[["مهارت‌های اجتماعی",1],["اعتماد به دیگران",2]]}
+  ],
+  tools:["Kali Linux","Metasploit","Nmap","Social-Engineer Toolkit","GNOME","ProtonMail"],
+  projects:[
+    {n:"Ron’s Coffee",st:"فصل ۱",d:"با نفوذ به شبکه‌ی کافه‌ی Ron’s Coffee فهمیدم صاحبش پشت فعالیت مجرمانه‌ای هست و ماجرا رو به پلیس رسوندم.",stack:"رمزشکنی، تحلیل شبکه",l:""},
+    {n:"حمله‌ی DDoS به Allsafe",st:"فصل ۱",d:"حمله‌ی DDoS به Allsafe رو مهار کردم و فهمیدم فقط پوششی برای هک بزرگ‌تریه.",stack:"مدیریت حادثه، تحلیل لاگ",l:""},
+    {n:"Steel Mountain",st:"فصل ۱",d:"نفوذ به مرکز داده‌ی Steel Mountain که نسخه‌های پشتیبان E Corp رو نگه می‌داشت؛ با پیامک جعلی و مهندسی اجتماعی.",stack:"Kali Linux، Social-Engineer Toolkit",l:""},
+    {n:"هک ۵/۹",st:"فصل ۱",d:"رمزگذاری داده‌های مالی E Corp؛ بزرگ‌ترین عملیات fsociety.",stack:"رمزگذاری، حمله‌ی هماهنگ",l:""}
+  ],
+  email:"elliot@fsociety.example",
+  contact:[["ایمیل","elliot@fsociety.example","mailto:elliot@fsociety.example"],["موقعیت","نیویورک، آمریکا"],["بهترین زمان","شب، وقتی همه خوابن"]]
+};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PAGES=["home","about","skills","projects","contact"],LBL={home:"خانه",about:"درباره من",skills:"مهارت‌ها",projects:"پرونده‌ها",contact:"تماس"};
+const LV=["","شروع","مقدماتی","متوسط","پیشرفته","حرفه‌ای"],CL={email:"ایمیل",github:"گیت‌هاب",telegram:"تلگرام",linkedin:"لینکدین"};
+const rain={speed:1};
+
+const R={
+ who:()=>`<dl class="dos">${SITE.file.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><p>${SITE.about}</p>`,
+ path:()=>`<div class="tl">${SITE.path.map(e=>`<div><b>${e.t}</b>${e.p?` | <span class="lat">${e.p}</span>`:""}<br>${e.d}</div>`).join("")}</div>`,
+ skills:()=>SITE.skills.map(g=>`<div class="grp"><h3>${g.g}</h3>${g.items.map(([n,v])=>`<div class="sk"><span>${n}</span><span class="seg">${'<i class="on"></i>'.repeat(v)+"<i></i>".repeat(5-v)}</span><em>${LV[v]}</em></div>`).join("")}</div>`).join("")+`<h2>ابزارها</h2><div class="tags">${SITE.tools.map(t=>`<span>${t}</span>`).join("")}</div>`,
+ projects:()=>SITE.projects.map((p,i)=>`<article class="case" data-i="${i}" style="--i:${i}"><span class="id lat">FILE_${String(i+1).padStart(3,"0")}</span><h3>${p.n}<span class="badge">${p.st}</span></h3><p>${p.d}</p><p>حوزه و ابزار: <button type="button" class="redact" aria-pressed="false">${p.stack}</button></p>${p.l?`<a href="${p.l}" target="_blank" rel="noopener">مشاهده</a>`:""}<button type="button" data-open>جزئیات پرونده</button></article>`).join(""),
+ contact:()=>SITE.contact.map(([k,v,h])=>`<div class="row"><span>${k}</span><span>${h?`<a class="mono" href="${h}">${v}</a>`:v}</span></div>`).join("")
+};
+const head=(t,s,st)=>`<div class="stamp lat">${st}</div><br><h1 class="glitch" data-text="${t}">${t}</h1><p class="sub">${s}</p>`;
+const BODY={
+ about:()=>head("درباره من","پرونده‌ی محرمانه‌ی ER28-0652","CLASSIFIED")+R.who()+`<h2>سوابق</h2>`+R.path(),
+ skills:()=>head("مهارت‌ها","ابزارهایی که باهاشون زندگی می‌کنم","ACCESS LEVEL")+R.skills(),
+ projects:()=>head("پرونده‌ها","عملیات‌هایی که انجام دادم","CASE FILES")+`<p class="hint">هشدار: اسپویلر فصل ۱. روی نوار سیاه نگه دار یا لمسش کن تا سانسور برداشته بشه.</p>`+R.projects(),
+ contact:()=>head("تماس","اگه واقعاً لازمه، این‌جا","OPEN CHANNEL")+R.contact()+`<p class="hint">این ایمیل خیالی است (.example) و پیامی دریافت نمی‌کند.</p><button class="btn" data-copy="1" type="button">کپی ایمیل</button> <button class="btn big" id="hb" type="button">sudo hire me</button>`
+};
+/* استخدام */
+async function hire(){
+ if($("#hire"))return;
+ const o=document.createElement("div");o.id="hire";o.setAttribute("role","dialog");o.innerHTML='<div class="mono" id="hl2"></div>';document.body.appendChild(o);
+ const hl=$("#hl2"),close=()=>{o.remove();removeEventListener("keydown",esc)},esc=e=>e.key==="Escape"&&close();addEventListener("keydown",esc);
+ const type=async(t,ms)=>{const d=document.createElement("div");hl.appendChild(d);for(const c of t){d.textContent+=c;await sleep(ms)}};
+ await type("$ sudo hire me",50);await type("[sudo] password for "+SITE.handle+": ••••••••",35);await sleep(500);
+ if(!$("#hire"))return;
+ const em=SITE.email;
+ hl.innerHTML=`<div class="granted">ACCESS GRANTED</div><p>انتخاب درستی بود. الیوت آماده‌ی همکاریه.</p><p>${em?`<a class="btn" href="mailto:${em}">ارسال ایمیل</a><button class="btn" id="cp" type="button">کپی ایمیل</button>`:`<span class="hint">راه تماس به‌زودی اضافه می‌شه.</span><br>`}<button class="btn" id="cl" type="button">بستن</button></p>`;
+ $("#cl").onclick=close;$("#cl").focus();
+ const cp=$("#cp");if(cp)cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(em).then(()=>{cp.textContent="کپی شد"}).catch(()=>{});
+}
+
+
+const page=document.body.dataset.page,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(BODY[page])$(".pg").innerHTML=BODY[page]();$("#hb")&&($("#hb").onclick=hire);
+function mode(m){document.documentElement.dataset.theme=m;rain.speed=m==="hacker"?3:1;try{localStorage.setItem("mode",m)}catch(e){}$$("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}
+if(page==="home"){$("#hn").textContent=$("#hn").dataset.text=SITE.name;$("#hr").textContent=SITE.role;$("#hl").textContent=SITE.lead;$("#tt").textContent=SITE.handle+"@fsociety: ~";$("#ps").textContent=SITE.handle+"@fsociety:~$"}
+let saved;try{saved=localStorage.getItem("mode")}catch(e){}mode(saved||"normal");
+function modal(html){const d=document.createElement("dialog");d.innerHTML=html+'<p><button type="button" class="btn" data-x>بستن</button></p>';document.body.append(d);d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()};d.showModal();return d}
+function hack(){const d=modal('<p class="mono red">TARGET: E_CORP | FIREWALL: ACTIVE | ACCESS: DENIED</p><p>معمای خیالی: هر حرف سه پله جلو رفته. کلمه‌ی اصلی رو پیدا کن.</p><p class="mono">IULHQG</p><input aria-label="کد" autocomplete="off"><button type="button" class="btn" data-go>رمزگشایی</button> <button type="button" class="btn" data-h>راهنما</button> <button type="button" class="btn" data-r>از نو</button><p role="status"></p>');
+const i=$("input",d),o=$("[role=status]",d),go=()=>o.textContent=i.value.trim().toUpperCase()==="FRIEND"?"ACCESS GRANTED — WELCOME TO FSOCIETY.":"کد اشتباهه. دوباره امتحان کن.";
+$("[data-go]",d).onclick=go;i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};$("[data-h]",d).onclick=()=>o.textContent="سه حرف به عقب: I → F";$("[data-r]",d).onclick=()=>{i.value=o.textContent="";i.focus()}}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.matches(".redact"))t.setAttribute("aria-pressed",t.getAttribute("aria-pressed")!=="true");
+ if(t.dataset.m)mode(t.dataset.m);
+ if(t.matches("[data-open]")){const i=+t.closest(".case").dataset.i,p=SITE.projects[i];modal(`<p class="lat red">FILE_00${i+1}</p><h2>${p.n}</h2><p>${p.st}</p><p>${p.d}</p><p>حوزه و ابزار: ${p.stack}</p>`)}
+ if(t.dataset.copy)navigator.clipboard?.writeText(SITE.email).then(()=>t.textContent="کپی شد")});
+addEventListener("keydown",e=>{if(e.altKey&&e.shiftKey&&e.code==="KeyH")mode("hacker")});
+/* افکت‌ها: نور دنبال‌کننده، باران، زمان اتصال */
+addEventListener("pointermove",e=>{const g=$(".glow").style;g.setProperty("--mx",e.clientX+"px");g.setProperty("--my",e.clientY+"px")});
+const t0=Date.now();setInterval(()=>{const s=(Date.now()-t0)/1000|0;$("#up").textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+const cv=document.createElement("canvas");cv.id="rain";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);
+const cx=cv.getContext("2d");let drops=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;drops=Array.from({length:Math.ceil(cv.width/16)},()=>Math.random()*-50)}
+addEventListener("resize",size);size();
+const GL="01アイウエオカキクケコサシスセソ<>{}/\\$#";let last=0;
+function frame(t){requestAnimationFrame(frame);if(document.documentElement.dataset.theme==="stealth"||t-last<55/rain.speed)return;last=t;
+ cx.fillStyle="rgba(9,9,10,.13)";cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle="#ec2231";cx.font="14px monospace";
+ drops.forEach((y,i)=>{cx.fillText(GL[Math.random()*GL.length|0],i*16,y*16);drops[i]=y*16>cv.height&&Math.random()>.975?0:y+1})}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(frame);
+console.log("%cHello, friend.","font:700 22px monospace;color:#ec2231");
+</script>
+<script>const F={all:"همه",sec:"امنیت سایبری",net:"شبکه",major:"عملیات بزرگ"},TAGS=[["net"],["net","sec"],["sec"],["sec","major"]];
+const bar=document.createElement("div");bar.className="filters";bar.innerHTML=Object.entries(F).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");$(".case").before(bar);
+bar.onclick=e=>{const f=e.target.dataset.f;if(!f)return;$(".pg").classList.remove("scanning");$$("button",bar).forEach(b=>b.setAttribute("aria-pressed",b===e.target));$$(".case").forEach(c=>c.hidden=f!=="all"&&!TAGS[c.dataset.i].includes(f))};
+if(!calm){$(".pg").classList.add("scanning");setTimeout(()=>$(".sys").textContent="> ARCHIVE READY",1500)}
+</script>
+<script>(()=>{const m={home:"loading user_profile...",about:"accessing identity database...",skills:"loading capability database...",projects:"retrieving classified files...",contact:"opening communication channel..."},el=document.createElement("div");el.className="sys";$(".pg").prepend(el);el.textContent="> "+m[page];
+if(calm)return;
+if(matchMedia("(pointer:fine)").matches)$$(".case").forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*3}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*3}deg)`};c.onpointerleave=()=>c.style.transform=""})})();
+</script>
 </body></html>
